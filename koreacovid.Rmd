@@ -1,7 +1,7 @@
 ---
 title: "Initial Korean covid 19"
-author: "your name here"
-date: "todays date"
+author: "yanza martinez"
+date: "12/1/2026"
 output:
   html_document: default
   pdf_document: default
@@ -27,14 +27,37 @@ Variables of interest: sex, result
 Research Question: - Is dying independent of sex?
 
 # Introduction
+We are examining whether dying from COVID-19 (result: alive vs. dead) is independent of a patient's sex (male vs. female) using South Korea patient data from January 1 to May 1, 2020.
 
 # Data Results
+Below are the graphical, numerical, and inferential results examining whether dying from COVID-19 (
+`result`) is independent of a patient's `sex`.
+
 
 ## Graphical results    
+```{r}
+barchartGC(~result + sex,data=kData)
+barchartGC(~result + sex,data=kData, type="percent")
+```
+The percentage bar chart shows a clear difference between sexes: although females account for over half of the surviving patients, males account for roughly 60% of the patients who died from COVID-19.
 
 ## Numerical results
-
+```{r}
+table1 <- xtabs(~result + sex, data=kData)
+rowPerc(table1)
+colPerc(table1)
+```
+The numerical tables confirm a higher mortality rate among male patients: 3.0% of males died compared to 1.4% of females, and males accounted for 64% of all deaths despite representing only 44% of surviving patients.
 ## Inferential results 
+```{r}
+chisq.test(table1)
+chisqtestGC(table1)
+fisher.test(table1)
+
+```
+Both Pearson's Chi-Square Test ($\chi^2 = 10$, $df = 1$, $p = 0.001$) and Fisher's Exact Test ($p = 0.0009$, odds ratio $= 2.3$, 95% CI: $1.4$ to $3.9$) yield $p$-values well below $\alpha = 0.05$. Therefore, we reject the null hypothesis and conclude that dying from COVID-19 is not independent of sex, with males having more than twice the odds of dying compared to females.
+
 
 # Conclusions
+Based on the graphical, numerical, and inferential results, dying from COVID-19 is notindependent of sex. Both the Chi-Square test and Fisher's Exact test produce a p-value well below 0.05 (around \(p = 0.001\)), showing a statistically significant difference between males and females. Specifically, males accounted for a noticeably higher percentage of deaths (about 64% of the deceased patients, with roughly 3% of infected males dying compared to about 1.4% of infected females).
 
